@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard - Project Sentinel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Police Portal - Project Sentinel</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Public Site</a>
+                <a href="#" class="nav-link" onclick="policeLogout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard container">
+        <h1>Law Enforcement Dashboard</h1>
+        
+        <!-- Statistics Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Tips</h3>
+                <p id="totalTips" style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>New Tips</h3>
+                <p id="newTips" style="font-size: 2rem; font-weight: bold; color: var(--accent-color);">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Under Investigation</h3>
+                <p id="inInvestigation" style="font-size: 2rem; font-weight: bold; color: #d69e2e;">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p id="resolved" style="font-size: 2rem; font-weight: bold; color: var(--success-color);">0</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="margin: 2rem 0; display: flex; gap: 1rem;">
+            <button id="createRequestBtn" class="btn-primary">Create Assistance Request</button>
+            <button id="refreshTipsBtn" class="btn-secondary">Refresh Tips</button>
+        </div>
+
+        <!-- Recent Tips Table -->
+        <div class="tips-table">
+            <h2 style="padding: 1rem; background: var(--secondary-color); color: white; margin: 0;">Recent Anonymous Tips</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tip ID</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTips">
+                    <!-- Tips will be loaded here dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="disclaimer" style="margin-top: 2rem;">
+            <p><strong>Demo System:</strong> This is a demonstration interface. In a production system, all data would be securely transmitted and stored with proper encryption and access controls.</p>
+        </div>
+    </div>
+
+    <script src="js/police.js"></script>
+</body>
+</html>
